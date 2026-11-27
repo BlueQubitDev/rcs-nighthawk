@@ -1,6 +1,6 @@
 """Fidelity estimators and the classical-cost model of the paper.
 
-Patched linear XEB (Eqs. (5) and (6) of the paper)
+Patched linear XEB (Eqs. (1) and (2) of the paper)
 --------------------------------------------------
 For patch ``r`` with ``n_r`` qubits and ideal distribution ``p_r`` the per-shot score is
 ``s_r(x) = 2**n_r * p_r(x_r) - 1``.  Its shot mean divided by its noiseless value
@@ -33,7 +33,7 @@ from .io import extract_bits
 # --- classical cost model, Eq. (3) of the paper -------------------------------------
 KAPPA_REJECTION = 10.0          #: amplitude evaluations per sample in frugal rejection sampling
 MACHINE_FLOPS_PER_COMPLEX_OP = 8.0
-FRONTIER_PEAK_FLOPS = 1.685e18  #: theoretical peak of the reference machine
+FRONTIER_PEAK_FLOPS = 2.056e18  #: theoretical peak of the reference machine (TOP500, since November 2024)
 FRONTIER_EFFICIENCY = 0.20      #: assumed sustained efficiency
 SECONDS_PER_YEAR = 365.25 * 86400.0
 
@@ -70,7 +70,7 @@ def patched_xeb(shots: np.ndarray, patch_probs: Mapping[str, np.ndarray],
 
     Parameters
     ----------
-    shots : array of uint64
+    shots : array of packed rows
         Measured bitstrings of the full register, see :mod:`rcs.io`.
     patch_probs : dict
         Ideal distribution of every patch sub-circuit (:func:`rcs.simulate.ideal_probabilities`).

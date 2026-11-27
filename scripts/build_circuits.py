@@ -4,9 +4,9 @@ Writes, as QPY and OpenQASM 3,
 
     data/circuits/mirror/d{depth}_instance{i}         14 depths x 3 instances
     data/circuits/patched/K{K}/d{depth}/partition{j}_instance{i}
-                                                      K = 3, 4; 6 depths; 5 partitions x 3 instances
+                                                      K = 3, 4; 8 depths; 5 partitions x 3 instances
     data/circuits/full/d{depth}_logical               unpatched circuit, depths 4 ... 40
-    data/circuits/full/d36_executed                   the sampled circuit compiled to the device
+    data/circuits/full/d40_executed                   the sampled circuit compiled to the device
 
 together with ``data/circuits/manifest.json`` (gate counts and SHA-256 of every QPY file).
 The circuits are deterministic functions of the layout and the base seed, so the files in

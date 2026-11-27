@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Exact severing-attack (Gao-style) XEB score on sub-regions of the q62 circuits.
+"""Exact severing-attack (Gao-style) XEB score on sub-regions of the experiment's circuits.
 
 The attack: partition the target circuit's qubits into (A, B), delete the
 two-qubit gates crossing the cut, sample from the product distribution
@@ -12,9 +12,11 @@ p_A x p_B, and ask what linear XEB those samples achieve against the
 a vector-matrix-vector contraction of the target probability tensor with
 the two part distributions.  Direct evaluation needs the target
 statevector, so m <= ~28 on a 16 GB laptop and ~34 on a 256 GB node; the
-62-qubit attack score is then predicted by transferring the fitted
-per-severed-CZ damage rate gamma to the 62-qubit min-cut geometry
-(min_cut_62q.py), exactly as in Gao et al.'s own large-n analysis.
+full-size (78-qubit) attack score is then predicted by transferring the fitted
+per-severed-CZ damage rate gamma to the min-cut geometry of the full coupler
+graph (min_cut.py), exactly as in Gao et al.'s own large-n analysis.  Single
+instances fluctuate strongly; the Appendix F numbers are ensemble means from
+spoof_ensemble.py.
 
 Targets are m-qubit restrictions of the experiment's own circuits (gates
 internal to a compact region of the coupler graph), so the ensemble,
@@ -22,9 +24,9 @@ gate set, and ABCD schedule are the experiment's.  Bonus diagnostics per
 target: the Porter-Thomas collision ratio 2^m sum_x p^2 - 1 (-> 1 iff
 anticoncentrated) and the exact severed-total 2q-gate count for the cut.
 
-Usage (smoke test):
-  python spoof_attack.py --circuit-dir data/circuits_q62 --depths 8,16,24,32 \
-      --region-size 20 --cuts balanced --out results/spoof_m20.json
+Usage (smoke test, the logical full circuits of data/circuits/full):
+  python spoofing/spoof_attack.py --depths 8,16,24,32 \
+      --region-size 20 --cuts balanced --out spoofing/results/spoof_m20.json
 """
 
 from __future__ import annotations
@@ -150,8 +152,8 @@ def cuts_for_region(Gr, kind, rng):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--circuit-dir", default="data/circuits_q62")
-    ap.add_argument("--pattern", default="q=62,d={d}/0.qpy")
+    ap.add_argument("--circuit-dir", default="data/circuits/full")
+    ap.add_argument("--pattern", default="d{d:02d}_logical.qpy")
     ap.add_argument("--depths", default="8,12,16,20,24,28,32")
     ap.add_argument("--region-size", type=int, default=20)
     ap.add_argument("--region", default=None,

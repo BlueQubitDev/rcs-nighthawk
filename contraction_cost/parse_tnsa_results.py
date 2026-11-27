@@ -26,7 +26,7 @@ from collections import defaultdict
 from pathlib import Path
 
 KAPPA, NSAMP, NSPARSE = 10, 1_000_000, 1000
-ETA_P = 0.20 * 1.685e18
+ETA_P = 0.20 * 2.056e18
 YEAR = 3.15576e7
 
 

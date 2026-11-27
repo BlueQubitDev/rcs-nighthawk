@@ -2,19 +2,21 @@
 
 Pipeline, as used for the paper
 -------------------------------
-1. *Placement.*  Score every offset of an 8 x 8 grid on the 12 x 10 lattice with the
-   current calibration data and keep the best one (:mod:`rcs.placement`); qubits with
-   readout error above 6 % and couplers with CZ error above 2 % are dropped.
+1. *Placement.*  Score every offset of a 9 x 9 grid on the 12 x 10 lattice with the
+   current calibration data (:mod:`rcs.placement`); qubits with readout error above 4 %
+   and couplers with CZ error above 2 % are dropped, and among the candidates within a
+   log-fidelity slack of 0.1 of the best the one retaining the most qubits is kept.
 2. *Circuits.*  Four-colour the retained couplers, generate the five best patch
    partitions for K = 3 and K = 4, and build the mirror, patched and full circuits
    (:mod:`rcs.circuits`, :mod:`rcs.patching`).
 3. *Execution.*  One Qiskit Runtime ``Batch``; depths in ascending order and, at each
    depth, one SamplerV2 job per circuit family submitted back to back (mirror, K = 3,
    K = 4), so that slow drift affects all curves alike.  Measurement twirling on every
-   job; gate twirling with 64 randomizations on the mirror jobs only.  The full 36-cycle
-   circuit is sampled 10^6 times as ten PUBs of 10^5 shots.
+   job; gate twirling with 64 randomizations on the mirror jobs only.  The full 40-cycle
+   circuit is sampled 10^6 times in one PUB.
 4. *Results.*  Mirror survival counts and measured bitstrings are written in the format
-   of the ``data`` folder, ready for the scripts in ``analysis``.
+   of the ``data`` folder (as execution 1), ready for the scripts in ``analysis``.  The
+   released data set consists of two such executions of the identical circuits.
 
 Credentials are read from the environment and are never written to disk:
 
@@ -30,8 +32,8 @@ Usage
     python scripts/run_experiment.py --submit --out runs/my_run
                                                           # new placement, submit, wait, save results
 
-``--submit`` consumes QPU time (about 11 minutes for the shot numbers below).  The shot
-numbers are the totals per circuit of the released data set.  This script is a cleaned-up
+``--submit`` consumes QPU time (about 4.5 minutes for the shot numbers below; each of the
+two released executions took 261 s).  The shot numbers are those of one execution.  This script is a cleaned-up
 version of the notebook that ran the experiment; only its ``--offline`` path has been
 executed after the clean-up.
 """
@@ -56,16 +58,16 @@ from rcs.layout import Layout, filter_matchings, load_layout, rect_matchings, re
 from rcs.patching import make_patches, make_pseudo_patch_edge_filter  # noqa: E402
 
 BACKEND_NAME = "ibm_phoenix"
-LOGICAL_GRID, PHYSICAL_GRID = (8, 8), (12, 10)
-THRESH_CZ, THRESH_READOUT, QUBIT_PREFERENCE_TOL = 0.02, 0.06, 0.5
+LOGICAL_GRID, PHYSICAL_GRID = (9, 9), (12, 10)
+THRESH_CZ, THRESH_READOUT, QUBIT_PREFERENCE_TOL = 0.02, 0.04, 0.1
 BASE_SEED, INSTANCES, PARTITIONS_PER_K, MIRROR_INPUTS, GATE_TWIRL_RANDOMIZATIONS = 2025, 3, 5, 10, 64
 MIRROR_DEPTHS = list(range(4, 20, 2)) + list(range(20, 41, 4))
-PATCHED_DEPTHS = list(range(20, 41, 4))
-SAMPLED_DEPTH, SAMPLE_PUBS, SAMPLE_SHOTS_PER_PUB = 36, 10, 100_000
-#: shots per mirror instance (split evenly over the ten input strings) and per patched circuit
+PATCHED_DEPTHS = list(range(12, 41, 4))
+SAMPLED_DEPTH, SAMPLE_PUBS, SAMPLE_SHOTS_PER_PUB = 40, 1, 1_000_000
+#: shots per execution: per mirror instance (split evenly over the ten input strings) and per patched circuit
 MIRROR_SHOTS = {4: 30_000, 6: 30_000, 8: 30_000, 10: 45_000, 12: 45_000, 14: 45_000, 16: 60_000, 18: 60_000,
-                20: 72_000, 24: 96_000, 28: 120_000, 32: 120_000, 36: 240_000, 40: 360_000}
-PATCHED_SHOTS = {20: 2_400, 24: 4_800, 28: 12_000, 32: 24_000, 36: 36_000, 40: 54_000}
+                20: 60_000, 24: 80_000, 28: 100_000, 32: 100_000, 36: 200_000, 40: 300_000}
+PATCHED_SHOTS = {12: 1_000, 16: 1_000, 20: 2_000, 24: 4_000, 28: 10_000, 32: 20_000, 36: 30_000, 40: 45_000}
 
 
 def connect():
@@ -162,13 +164,13 @@ def submit_and_collect(backend, jobs, layout: Layout, out: Path) -> None:
             for pub in result:
                 for key, c in pub.data.c.get_counts().items():
                     merged[key] = merged.get(key, 0) + c
-            save_shots(out / "samples" / f"full_d{depth}.npz", {"shots": counts_to_shots(merged)})
+            save_shots(out / "samples" / f"full_d{depth}.npz", {"execution1": counts_to_shots(merged)})
         else:
-            arrays = {f"partition{j}_instance{i}": counts_to_shots(result[j * layout.instances + i].data.c.get_counts())
+            arrays = {f"partition{j}_instance{i}_execution1": counts_to_shots(result[j * layout.instances + i].data.c.get_counts())
                       for j in range(PARTITIONS_PER_K) for i in range(layout.instances)}
             save_shots(out / "counts" / f"{label}_d{depth}.npz", arrays)
     (out / "counts").mkdir(parents=True, exist_ok=True)
-    (out / "counts" / "mirror_survival.json").write_text(json.dumps({"depths": mirror}, indent=1))
+    (out / "counts" / "mirror_survival.json").write_text(json.dumps({"depths": mirror, "executions": {"1": mirror}}, indent=1))
     (out / "qpu_usage.json").write_text(json.dumps(usage, indent=1))
     print("results written to", out)
 

@@ -54,7 +54,8 @@ Cost ingredients we model
 
 8. Runtime conversion:
        runtime_seconds = C_machine_FLOPs / (efficiency * peak_flops)
-   with Frontier defaults ``peak_flops = 1.685e18`` and ``efficiency = 0.20``.
+   with Frontier defaults ``peak_flops = 2.056e18`` (theoretical peak, TOP500 since November 2024)
+   and ``efficiency = 0.20``.
 
 What this estimator does NOT do
 -------------------------------
@@ -102,7 +103,7 @@ class MachineModel:
     """Single-precision FLOP rate of the hypothetical sampling supercomputer."""
 
     name: str = "Frontier"
-    peak_flops: float = 1.685e18  # single-precision peak, FP32
+    peak_flops: float = 2.056e18  # theoretical peak (TOP500, since November 2024)
     efficiency: float = 0.20      # sustained / peak
     scalar_factor: int = SCALAR_FACTOR
 

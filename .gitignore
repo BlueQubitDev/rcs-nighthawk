@@ -4,3 +4,4 @@ __pycache__/
 runs/
 contraction_cost/results/depth_sweep_rerun.json
 .venv/
+61q/contraction_cost/results/depth_sweep_rerun.json

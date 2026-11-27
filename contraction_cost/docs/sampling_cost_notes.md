@@ -91,7 +91,7 @@ The `8` is the standard complex-FLOPs-to-real-FLOPs conversion
 FLOPs). Frontier-style runtime:
 
 ```
-runtime = C_samp / (η · F_peak),    η = 0.20,   F_peak = 1.685 · 10^18 FLOP/s.
+runtime = C_samp / (η · F_peak),    η = 0.20,   F_peak = 2.056 · 10^18 FLOP/s.
 ```
 
 ### Why "≈ C_amp" is wrong
@@ -168,7 +168,7 @@ the four ingredients in Morvan's cost model.
    summation strategy.
 2. **The `SCALAR_FACTOR = 8` complex-to-real conversion**
    (`rcs_tnsa/src/utils.h:23`). Applied uniformly at the end.
-3. **Frontier runtime conversion** (`η · F_peak`, η = 0.20, F_peak = 1.685·10^18).
+3. **Frontier runtime conversion** (`η · F_peak`, η = 0.20, F_peak = 2.056·10^18).
    These come from the paper text, not the rcs_tnsa C++ codebase; our
    estimator applies them as the final step.
 4. **`κ_rej ≈ 10` and `N_prob = κ_rej · N_s`**. Likewise paper text.

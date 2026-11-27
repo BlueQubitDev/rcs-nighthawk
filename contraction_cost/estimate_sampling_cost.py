@@ -120,8 +120,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                    help="cotengra HyperOptimizer max_repeats")
     p.add_argument("--depth", type=int, default=None,
                    help="Circuit depth/cycle count for the diagnostic table")
-    p.add_argument("--peak-flops", type=float, default=1.685e18,
-                   help="Machine peak FLOP/s (default Frontier FP32)")
+    p.add_argument("--peak-flops", type=float, default=2.056e18,
+                   help="Machine peak FLOP/s (default: Frontier theoretical peak)")
     p.add_argument("--efficiency", type=float, default=0.20,
                    help="Sustained / peak FLOP efficiency")
     p.add_argument("--machine-name", default="Frontier",

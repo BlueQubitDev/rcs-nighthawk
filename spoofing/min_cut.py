@@ -14,9 +14,14 @@ first-improvement swap refinement, plus Kernighan--Lin bisections for the
 balanced point.  Results are best-found values, i.e. upper bounds on the
 true min cut (the attacker could in principle do better, not worse).
 
+The ``spoof_slope_per_cycle`` and ``slope_ratio_vs_experiment`` columns use the
+assumed damage rate ``--gamma`` and reference slope ``--exp-slope``; Appendix F
+uses only the cut inventory (side sizes, crossing couplers, small-side qubits)
+and measures the retained fraction per severed CZ with spoof_ensemble.py.
+
 Usage:
-  python min_cut_62q.py --circuit "data/circuits/full/d36_logical.qpy" \
-      --reps 200 --out results/q62_min_cuts.json
+  python spoofing/min_cut.py --circuit data/circuits/full/d40_logical.qpy \
+      --out spoofing/results/min_cuts.json
 """
 
 from __future__ import annotations

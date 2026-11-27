@@ -111,7 +111,7 @@ class RCSConfig:
     Attributes
     ----------
     num_qubits : int
-        Number of logical qubits (61 in the experiment).
+        Number of logical qubits (78 in the experiment).
     cycles : int
         Number of cycles.
     matchings : dict
@@ -292,8 +292,8 @@ def compile_native_offline(qc: QuantumCircuit, physical_qubits: Sequence[int], r
     """Same compilation as :func:`compile_native_locked` without access to the device.
 
     Uses the square-lattice coupling map of the 120-qubit processor instead of a backend
-    object.  For the 32-cycle full circuit the result is gate-for-gate identical to the
-    circuit retrieved from the hardware job.
+    object.  For the sampled 40-cycle full circuit the result is gate-for-gate identical to the
+    circuits retrieved from both hardware jobs.
     """
     tqc = transpile(qc, basis_gates=list(basis_gates), coupling_map=device_coupling_map(rows, cols),
                     initial_layout=list(physical_qubits), optimization_level=optimization_level,

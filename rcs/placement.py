@@ -5,8 +5,8 @@ offset placing a ``logical_rows x logical_cols`` grid inside a
 ``physical_rows x physical_cols`` device, scores each by a fidelity proxy, and
 returns the offset that maximises expected fidelity.
 
-The experiment places an 8 x 8 grid on the 12 x 10 lattice of ``ibm_phoenix`` with
-``thresh_cz=0.02``, ``thresh_readout=0.06`` and ``qubit_preference_tol=0.1``; see
+The experiment places a 9 x 9 grid on the 12 x 10 lattice of ``ibm_phoenix`` with
+``thresh_cz=0.02``, ``thresh_readout=0.04`` and ``qubit_preference_tol=0.1``; see
 ``scripts/run_experiment.py``.  The resulting layout is stored in ``data/layout.json``.
 """
 

@@ -4,7 +4,7 @@
 Single-instance exact scores for tiny subsystems are buried in marginal
 speckle (chi fluctuates ~ 2^{-(m-a)/2} per instance, ~1e-3 at m=24), so the
 operationally relevant quantity -- the ensemble MEAN, which is what survives
-at n=62 where the speckle is ~1e-9 -- needs averaging over many circuit
+at n=78 where the speckle is <~1e-11 -- needs averaging over many circuit
 instances.  We generate instances of the experiment's own ensemble (Haar
 SU(2) on every qubit each cycle + CZ on the ABCD colour classes extracted
 from the reference circuit) restricted to an m-qubit region, and measure
@@ -20,10 +20,19 @@ exactly, per instance and depth:
 Axis convention: local qubit k <-> ndarray axis k (no endianness anywhere);
 the arm occupies axes 0..a-1 so the two-sided score is a plain reshape.
 
-Usage:
-  python spoof_ensemble.py --circuit "data/circuits/full/d36_logical.qpy" \
-      --region-center 3 --region-size 20 --instances 60 \
-      --depths 4,8,12,16,20,24,28,32,36,40 --out results/ens_c3_m20.json
+The region is either given explicitly (``--region``, a JSON list of qubits;
+the rectangular regions of ``results/clean_regions.json`` used for Appendix F)
+or grown as a BFS ball (``--region-center``/``--region-size``).  A region must
+not leave any qubit attached by a single coupler: such pieces relax slowly,
+keep the region's collision ratio above its Porter-Thomas value and inflate
+every two-sided score.  The reference circuit must keep its per-cycle barriers
+(the colour classes are read from its DAG layers).
+
+Usage (one 120-instance run of the corner region of Appendix F):
+  python spoofing/spoof_ensemble.py --circuit data/circuits/full/d40_logical.qpy \
+      --region "[39,40,41,42,48,49,50,51,57,58,59,60,66,67,68,74,75,76,77]" \
+      --arm "[68,76,77]" --instances 120 --seed 11 \
+      --out spoofing/results/ensembles/ens_Q1_corner107_seed11.json
 """
 
 from __future__ import annotations
@@ -110,7 +119,11 @@ def axis_selftest():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--circuit", default="data/circuits/full/d36_logical.qpy")
+    ap.add_argument("--circuit", default="data/circuits/full/d40_logical.qpy")
+    ap.add_argument("--region", default=None,
+                    help="JSON list of global qubit indices used as the region "
+                         "instead of a BFS ball (rectangular regions without "
+                         "single-coupler pieces, see results/clean_regions.json)")
     ap.add_argument("--region-center", type=int, default=None)
     ap.add_argument("--region-size", type=int, default=20)
     ap.add_argument("--arm", default=None,
@@ -130,8 +143,10 @@ def main():
     G = coupler_graph(ref)
     colours = colour_classes(ref)
 
-    # ---- region: BFS ball around the centre (or min-boundary region)
-    if args.region_center is not None:
+    # ---- region: explicit list, BFS ball around the centre, or min-boundary region
+    if args.region:
+        region = sorted(json.loads(args.region))
+    elif args.region_center is not None:
         order = [args.region_center]
         seen = {args.region_center}
         frontier = [args.region_center]

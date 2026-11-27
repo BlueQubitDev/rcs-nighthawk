@@ -1,0 +1,67 @@
+{
+ "description": "Contraction searches at 40 cycles restricted to Frontier's memory: every intermediate tensor at most 2^49 elements. 'single_amplitude': one amplitude with slicing, total cost over all slices. 'batched': sparse-output contraction of K amplitudes per batch scored by the sampling work W(K) = 8 F (kappa N_s / K) C_sparse(K), minimised over K. Work and Frontier years at F = 1.7936e-4 (merged mirror fit at 40 cycles), kappa = 10, N_s = 10^6, 20 % of the 2.056e18 FLOPS peak. Both were 4-hour searches on 16 workers (2026-11-16).",
+ "fidelity": 0.00017936,
+ "single_amplitude": {
+  "max_log2_tensor_size": 49,
+  "log10_camp_total": 32.50865441039523,
+  "width": 49.0,
+  "log2_peak_size": 50.0,
+  "n_slices": 8796093022208,
+  "trials": 4124,
+  "workers": 16,
+  "budget_s": 14400.0,
+  "work_flops": 4.628816800924546e+36,
+  "frontier_years": 356708057545.59717,
+  "optimizer": "cotengra HyperOptimizer, minimize='combo', slicing and sliced reconfiguration at 2^49"
+ },
+ "batched": {
+  "max_log2_tensor_size": 49.15,
+  "best_log2_K": 0,
+  "log10_C_sparse": 33.248421256110895,
+  "sliced_legs": 37,
+  "log2_largest_tensor": 49.0,
+  "per_log2_K": {
+   "0.00": {
+    "log10_W": 37.40523683835374,
+    "log10_C": 33.248421256110895,
+    "sliced": 37
+   },
+   "4.00": {
+    "log10_W": 37.50794966126933,
+    "log10_C": 34.55525406168241,
+    "sliced": 42
+   },
+   "8.00": {
+    "log10_W": 38.36613967850884,
+    "log10_C": 36.617564061577845,
+    "sliced": 52
+   },
+   "12.00": {
+    "log10_W": 39.47813286435656,
+    "log10_C": 38.93367723008149,
+    "sliced": 61
+   },
+   "16.00": {
+    "log10_W": 40.52380840026023,
+    "log10_C": 41.18347274864108,
+    "sliced": 69
+   },
+   "20.00": {
+    "log10_W": 41.2219321537944,
+    "log10_C": 43.085716484831174,
+    "sliced": 74
+   },
+   "23.25": {
+    "log10_W": 40.85634801682811,
+    "log10_C": 43.69953243458527,
+    "sliced": 76
+   }
+  },
+  "trials": 11107,
+  "workers": 16,
+  "budget_s": 14400.0,
+  "work_flops": 2.5423587786869468e+37,
+  "frontier_years": 1959204480393.9534,
+  "optimizer": "cotengra HyperOptimizer on the open-output network, scored by W(K)"
+ }
+}

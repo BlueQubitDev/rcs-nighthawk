@@ -32,7 +32,7 @@ import cotengra as ctg
 import sampling_cost as sc
 from flops_estimator import qiskit_to_quimb
 
-F_EFF = 0.20 * 1.685e18
+F_EFF = 0.20 * 2.056e18
 YR = 3.156e7
 
 # memory caps: (name, log2 max intermediate elements). None = ideal/unlimited.

@@ -4,16 +4,16 @@ Index conventions
 -----------------
 * *physical* qubit ``p`` of the 120-qubit device sits at row ``p // 10``, column
   ``p % 10`` of the 12 x 10 lattice;
-* the experiment uses the 8 x 8 subgrid with rows 1-8 and columns 2-9; three of its
-  qubits were dropped by the calibration filters (physical 17, 55 and 62);
-* *logical* qubits ``0 .. 60`` number the 61 retained qubits in row-major order and are
+* the experiment uses the 9 x 9 subgrid with rows 3-11 and columns 0-8; three of its
+  qubits were dropped by the calibration filters (physical 34, 62 and 107);
+* *logical* qubits ``0 .. 77`` number the 78 retained qubits in row-major order and are
   the qubit indices of every circuit and of every measured bitstring;
-* a measured bitstring is stored as the integer ``sum_q bit_q * 2**q`` over logical
-  qubits ``q``.  This equals ``int(key, 2)`` for a Qiskit counts key, whose rightmost
-  character is qubit 0.
+* a measured bitstring is the integer ``sum_q bit_q * 2**q`` over logical qubits ``q``,
+  stored as packed bits (see :mod:`rcs.io`).  This equals ``int(key, 2)`` for a Qiskit
+  counts key, whose rightmost character is qubit 0.
 
 Couplers are coloured ``A`` (horizontal, even column), ``B`` (horizontal, odd column),
-``C`` (vertical, even row) and ``D`` (vertical, odd row) of the 8 x 8 grid.
+``C`` (vertical, even row) and ``D`` (vertical, odd row) of the 9 x 9 grid.
 """
 
 from __future__ import annotations
@@ -76,11 +76,11 @@ class Layout:
     Attributes
     ----------
     num_qubits : int
-        Number of logical qubits (61).
+        Number of logical qubits (78).
     logical_to_physical : list of int
         Physical qubit of each logical qubit.
     matchings : dict
-        Coupler colours in logical indices (29/22/29/22 couplers).
+        Coupler colours in logical indices (33/33/33/34 couplers).
     schedule : list of str
         Colour order, ``["A", "B", "C", "D"]``.
     base_seed : int
@@ -89,7 +89,7 @@ class Layout:
         ``partitions[K]`` is the list of the five ``(boundary_edges, patch_qubits)``
         partitions used for ``K``-patch XEB.
     mirror_input_strings : list of str
-        The ten Hamming-weight-30 input strings of the mirror benchmark; character ``q``
+        The ten Hamming-weight-39 input strings of the mirror benchmark; character ``q``
         of a string is the prepared state of logical qubit ``q``.
     depths : dict
         Measured depths per circuit family.

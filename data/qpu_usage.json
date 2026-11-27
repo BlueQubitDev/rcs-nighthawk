@@ -1,45 +1,97 @@
 {
- "description": "QPU execution seconds reported by Qiskit Runtime, summed per circuit family and depth.",
+ "description": "QPU execution seconds reported by Qiskit Runtime, summed per circuit family and depth, for each of the two executions; shot totals.",
  "seconds": {
-  "mirror": {
-   "4": 6,
-   "6": 6,
-   "8": 6,
-   "10": 7,
-   "12": 7,
-   "14": 7,
-   "16": 8,
-   "18": 8,
-   "20": 36,
-   "24": 36,
-   "28": 40,
-   "32": 40,
-   "36": 44,
-   "40": 50
+  "execution1": {
+   "mirror": {
+    "4": 7,
+    "6": 7,
+    "8": 7,
+    "10": 7,
+    "12": 7,
+    "14": 7,
+    "16": 7,
+    "18": 7,
+    "20": 7,
+    "24": 8,
+    "28": 9,
+    "32": 9,
+    "36": 15,
+    "40": 21
+   },
+   "patched_K3": {
+    "12": 4,
+    "16": 4,
+    "20": 4,
+    "24": 4,
+    "28": 6,
+    "32": 8,
+    "36": 11,
+    "40": 16
+   },
+   "patched_K4": {
+    "12": 4,
+    "16": 4,
+    "20": 4,
+    "24": 4,
+    "28": 6,
+    "32": 8,
+    "36": 11,
+    "40": 16
+   },
+   "full_d40_sampling": 22
   },
-  "patched_K3": {
-   "20": 22,
-   "24": 22,
-   "28": 28,
-   "32": 30,
-   "36": 34,
-   "40": 38
-  },
-  "patched_K4": {
-   "20": 22,
-   "24": 22,
-   "28": 28,
-   "32": 30,
-   "36": 34,
-   "40": 38
-  },
-  "full_d36_sampling": 19
+  "execution2": {
+   "mirror": {
+    "4": 7,
+    "6": 7,
+    "8": 7,
+    "10": 7,
+    "12": 7,
+    "14": 7,
+    "16": 7,
+    "18": 7,
+    "20": 7,
+    "24": 8,
+    "28": 9,
+    "32": 9,
+    "36": 15,
+    "40": 21
+   },
+   "patched_K3": {
+    "12": 4,
+    "16": 4,
+    "20": 4,
+    "24": 4,
+    "28": 6,
+    "32": 8,
+    "36": 11,
+    "40": 16
+   },
+   "patched_K4": {
+    "12": 4,
+    "16": 4,
+    "20": 4,
+    "24": 4,
+    "28": 6,
+    "32": 8,
+    "36": 11,
+    "40": 16
+   },
+   "full_d40_sampling": 22
+  }
  },
- "total_seconds": 668,
+ "total_seconds": 522,
  "total_shots": {
-  "mirror": 4059000,
-  "patched": 3996000,
-  "full_d36_sampling": 1000000,
-  "all": 9055000
+  "execution1": {
+   "mirror": 3555000,
+   "patched": 3390000,
+   "full_d40_sampling": 1000000
+  },
+  "execution2": {
+   "mirror": 3555000,
+   "patched": 3390000,
+   "full_d40_sampling": 1000000
+  },
+  "all": 15890000
  }
 }
